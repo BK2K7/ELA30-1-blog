@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multimedia Proposal for Change</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #ffffff;
+            --text-main: #334155;
+            --text-muted: #64748b;
+            --light-bg: #f8fafc;
+            --border-color: #e2e8f0;
+            --accent-color: #3b82f6;
+            --accent-hover: #2563eb;
+            --font-main: 'Inter', system-ui, -apple-system, sans-serif;
+            --font-headings: 'Merriweather', Georgia, serif;
+            --radius-sm: 8px;
+            --radius-md: 16px;
+            --radius-lg: 24px;
+            --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 10px 15px -3px rgba(15, 23, 42, 0.06), 0 4px 6px -4px rgba(15, 23, 42, 0.04);
+            --shadow-lg: 0 25px 40px -10px rgba(15, 23, 42, 0.08), 0 10px 20px -5px rgba(15, 23, 42, 0.05);
+            --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* Page Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideUpFade {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideRightFade {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Section Highlight Effect */
+        @keyframes targetHighlight {
+            0% {
+                background-color: transparent;
+                box-shadow: none;
+            }
+
+            15% {
+                background-color: rgba(59, 130, 246, 0.1);
+                box-shadow: 0 0 0 10px rgba(59, 130, 246, 0.1);
+                border-radius: var(--radius-sm);
+            }
+
+            80% {
+                background-color: rgba(59, 130, 246, 0.05);
+                box-shadow: 0 0 0 10px rgba(59, 130, 246, 0.05);
+                border-radius: var(--radius-sm);
+            }
+
+            100% {
+                background-color: transparent;
+                box-shadow: none;
+            }
+        }
+
+        .highlight-pulse {
+            animation: targetHighlight 2s ease-out forwards;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: #f1f5f9;
+            background-image: radial-gradient(#cbd5e1 1.5px, transparent 1.5px);
+            background-size: 32px 32px;
+            color: var(--text-main);
+            line-height: 2.1;
+            margin: 0;
+            padding: 0;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            display: flex;
+            justify-content: center;
+        }
+
+        /* Navigation Menu */
+        .toc-nav {
+            position: sticky;
+            top: 50px;
+            left: 20px;
+            width: 220px;
+            max-height: calc(100vh - 100px);
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            padding: 30px 25px;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            margin-top: 50px;
+            margin-right: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            animation: slideRightFade 1s cubic-bezier(0.16, 1, 0.3, 1) 0.8s both;
+            z-index: 50;
+        }
+
+        .toc-nav h3 {
+            font-size: 1.1rem;
+            margin-top: 0;
+            margin-bottom: 15px;
+            color: #111827;
+            font-family: var(--font-main);
+            border-bottom: 2px solid var(--light-bg);
+            padding-bottom: 10px;
+        }
+
+        .toc-nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .toc-nav li {
+            margin-bottom: 12px;
+        }
+
+        .toc-nav a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: var(--transition);
+            display: block;
+            padding: 4px 8px;
+            border-radius: var(--radius-sm);
+        }
+
+        .toc-nav a:hover {
+            color: var(--accent-color);
+            background-color: #eff6ff;
+            transform: translateX(3px);
+        }
+
+        /* ----------------------------------- */
+
+        .container {
+            max-width: 850px;
+            margin: 50px 0 100px 0;
+            padding: 90px 80px;
+            background-color: var(--bg-color);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            animation: fadeIn 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* Element Timings */
+        header {
+            animation: slideUpFade 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+        }
+
+        .blog-content {
+            animation: slideUpFade 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+        }
+
+        .evidence-section {
+            animation: slideUpFade 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both;
+        }
+
+        .proposal-box {
+            animation: slideUpFade 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.4s both;
+        }
+
+        .request-section {
+            animation: slideUpFade 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.5s both;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 50px;
+            margin-bottom: 60px;
+        }
+
+        h1 {
+            font-family: var(--font-headings);
+            font-size: 3.2rem;
+            color: #111827;
+            margin: 0 0 25px 0;
+            line-height: 1.3;
+            letter-spacing: -0.02em;
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            margin: 0 0 20px 0;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .small-line {
+            display: inline-block;
+            font-size: 1.05rem;
+            color: var(--accent-color);
+            font-weight: 600;
+            background-color: rgba(37, 99, 235, 0.1);
+            padding: 8px 18px;
+            border-radius: 20px;
+            margin: 0;
+        }
+
+        h2 {
+            font-family: var(--font-headings);
+            font-size: 2.2rem;
+            color: #111827;
+            margin-top: 80px;
+            margin-bottom: 35px;
+            border-bottom: 2px solid var(--light-bg);
+            padding-bottom: 16px;
+        }
+
+        h3 {
+            font-family: var(--font-headings);
+            color: #111827;
+        }
+
+        /* Article Content */
+        .blog-content .text-block {
+            margin-bottom: 50px;
+        }
+
+        .blog-content p {
+            margin-bottom: 0;
+            font-size: 1.25rem;
+            color: #374151;
+            text-align: justify;
+        }
+
+        .blog-content .text-block:first-child p::first-letter {
+            font-size: 2.5em;
+            font-weight: 700;
+            color: var(--accent-color);
+            float: left;
+            line-height: 1;
+            margin-right: 12px;
+            margin-top: 6px;
+            font-family: var(--font-headings);
+        }
+
+        .visual-break {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            margin: 80px 0;
+            opacity: 0.6;
+        }
+
+        .visual-break .line {
+            height: 1px;
+            width: 80px;
+            background-color: var(--border-color);
+        }
+
+        .visual-break .icon {
+            font-size: 1.6rem;
+        }
+
+        .pull-quote {
+            font-family: var(--font-headings);
+            font-size: 1.7rem;
+            font-style: italic;
+            color: var(--accent-color);
+            text-align: center;
+            margin: 80px auto;
+            max-width: 85%;
+            line-height: 1.6;
+            position: relative;
+        }
+
+        .pull-quote::before {
+            content: '“';
+            position: absolute;
+            top: -40px;
+            left: -30px;
+            font-size: 5rem;
+            color: rgba(37, 99, 235, 0.1);
+            font-family: var(--font-headings);
+        }
+
+        .pull-quote.highlight {
+            color: #4b5563;
+            border-left: 5px solid var(--accent-color);
+            text-align: left;
+            padding-left: 25px;
+            margin-left: 0;
+            max-width: 100%;
+        }
+
+        .pull-quote.highlight::before {
+            display: none;
+        }
+
+        /* Survey Graphics */
+        .evidence-section {
+            margin-top: 100px;
+        }
+
+        .media-placeholder {
+            margin: 60px 0;
+            text-align: center;
+            background: var(--light-bg);
+            padding: 30px;
+            border-radius: var(--radius-md);
+            border: 1px dashed #cbd5e1;
+            transition: var(--transition);
+        }
+
+        .media-placeholder:hover {
+            transform: scale(1.02);
+            box-shadow: var(--shadow-md);
+            border-color: var(--accent-color);
+        }
+
+        .media-placeholder img {
+            max-width: 100%;
+            height: auto;
+            border-radius: var(--radius-sm);
+            box-shadow: var(--shadow-sm);
+            display: block;
+            margin: 0 auto 20px auto;
+            background-color: #fff;
+        }
+
+        .caption {
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            font-style: italic;
+            margin: 0;
+        }
+
+        /* Important Points Box */
+        .proposal-box {
+            background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+            border: 1px solid #bbf7d0;
+            border-radius: var(--radius-md);
+            padding: 50px;
+            margin: 80px 0;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+
+        .proposal-box:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-5px);
+        }
+
+        .proposal-box h3 {
+            margin-top: 0;
+            font-size: 1.7rem;
+            color: #166534;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .proposal-box h3::before {
+            content: '📌';
+            font-size: 1.4rem;
+            animation: bounce 2s infinite ease-in-out;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-3px);
+            }
+        }
+
+        .proposal-box ul {
+            margin: 0;
+            padding-left: 25px;
+            font-size: 1.25rem;
+            color: #166434;
+            line-height: 1.9;
+        }
+
+        .proposal-box li {
+            margin-bottom: 18px;
+            position: relative;
+            list-style-type: square;
+        }
+
+        .proposal-box li:last-child {
+            margin-bottom: 0;
+            font-weight: 600;
+        }
+
+        /* Final Request Box */
+        .request-section {
+            margin: 80px 0 60px 0;
+        }
+
+        .request-section h2 {
+            border: none;
+            margin-bottom: 25px;
+        }
+
+        .request-box {
+            font-size: 1.25rem;
+            font-weight: 500;
+            color: #1e3a8a;
+            background-color: #eff6ff;
+            padding: 40px;
+            border-left: 6px solid var(--accent-color);
+            border-radius: 0 var(--radius-md) var(--radius-md) 0;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+
+        .request-box:hover {
+            background-color: #dbeafe;
+            border-left-width: 10px;
+        }
+
+        .request-box p {
+            margin-bottom: 20px;
+            line-height: 1.7;
+        }
+
+        .request-box p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: var(--accent-color);
+            color: white;
+            text-decoration: none;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+            z-index: 100;
+            animation: fadeIn 1s ease-in 1.5s both;
+        }
+
+        .back-to-top:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        @media (max-width: 1200px) {
+            .toc-nav {
+                display: none;
+                /* Hide menu on mobile */
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                margin: 20px;
+                padding: 30px 20px;
+            }
+
+            h1 {
+                font-size: 2.2rem;
+            }
+
+            .subtitle {
+                font-size: 1rem;
+            }
+
+            .blog-content p {
+                font-size: 1.05rem;
+                text-align: left;
+            }
+
+            .back-to-top {
+                bottom: 20px;
+                right: 20px;
+                padding: 10px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body id="top">
+
+    <!-- Navigation Menu -->
+    <nav class="toc-nav">
+        <h3>Contents</h3>
+        <ul>
+            <li><a href="#intro">Introduction</a></li>
+            <li><a href="#exploration">Lack of Exploration</a></li>
+            <li><a href="#solution">Proposed Solution</a></li>
+            <li><a href="#evidence">Survey Evidence</a></li>
+            <li><a href="#summary">Proposal Summary</a></li>
+            <li><a href="#request">Official Request</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+
+        <!-- Article Header -->
+        <header>
+            <h1>Multimedia Proposal for Change</h1>
+            <p class="subtitle">Film Study Unit | Community: My High School | Grades 10–12</p>
+            <p class="small-line">Film: The Boy Who Harnessed the Wind</p>
+        </header>
+
+        <!-- Main Story -->
+        <div class="blog-content">
+
+            <div class="text-block" id="intro">
+                <p>When we are in Grade 11 or 12, we are always questioned as to what we want to do after high school.
+                    We are made to think that we are free to choose whatever career we desire. But on closer
+                    examination, there is a majority of us that is not really exploring. We select what we find to be
+                    safe, familiar or expected. The non-exploration is not really a problem at the very beginning; only
+                    later, it becomes apparent as alternatives begin to close down.</p>
+            </div>
+
+            <div class="visual-break">
+                <div class="line"></div>
+                <div class="icon">🧭</div>
+                <div class="line"></div>
+            </div>
+
+            <div class="text-block" id="exploration">
+                <p>I have observed this to occur with friends. When careers are mentioned, most of them already have the
+                    answer. However, when pressed about the reasons why, it tends to be based on the occupation of their
+                    parents, choices of older siblings or what seems stable. There are very few of them that venture
+                    into something totally different. They are not unable, it is just that experimenting with something
+                    new seems dangerous.</p>
+            </div>
+
+            <div class="pull-quote">
+                "We fail to venture into other industries or lines of path and end up making choices that are based on
+                comfort rather than knowledge."
+            </div>
+
+            <div class="text-block">
+                <p>It is not that students are being forced into careers. It is the fact that we are not pushed to dig
+                    deep before making a decision. Outwardly, we seem to have the entire freedom. As a matter of fact,
+                    most of us have limited choices at the very beginning due to fear of the unknown. We fail to venture
+                    into other industries or lines of path and end up making choices that are based on comfort rather
+                    than knowledge. That restricts exposure and it can shut the doors on us and we have not even heard
+                    of the opportunities.</p>
+            </div>
+
+            <div class="image-banner">
+                <img src="https://images.unsplash.com/photo-1532012197267-da84d127e765?q=80&w=1200&auto=format&fit=crop"
+                    alt="Book and ideas"
+                    style="width: 100%; height: 250px; object-fit: cover; border-radius: var(--radius-md); box-shadow: var(--shadow-sm); margin: 30px 0;">
+            </div>
+
+            <div class="text-block">
+                <p>This is related to closely to the story The Boy Who Harnessed the Wind. William Kamkwamba did not
+                    take the way that was known and safe. Survival was of more importance than experimentation in his
+                    village. But he decided to venture in the field of engineering at a time when no one believed him.
+                    He read book, experimented and dared to fail. The ability to explore generated actual change. There
+                    was information available to William to experiment. At my school, the majority of students do not
+                    always receive the opportunity to research careers in such a manner. Courage is more difficult
+                    without being exposed.</p>
+            </div>
+
+            <div class="visual-break">
+                <div class="line"></div>
+                <div class="icon">📊</div>
+                <div class="line"></div>
+            </div>
+
+            <div class="text-block">
+                <p>In order to learn more about it, I posed ten questions to students in Grades 1012 in a few simple
+                    questions. Five indicated that they were absolutely sure about their career choice, two said
+                    somewhat, and three said no. Nevertheless, three students indicated that they had seriously
+                    considered an alternative career other than the one their family performs. This demonstrates that
+                    confidence does not necessarily come out of exploration. Occasionally it is based on familiarity.
+                    Students might believe they know but they do not necessarily know due to the general exposure.</p>
+            </div>
+
+            <div class="pull-quote highlight">
+                "It is not about having them to be pressured into making decisions at hand but rather providing them
+                with a wider perspective."
+            </div>
+
+            <div class="text-block" id="solution">
+                <p>Due to this fact, I feel that our school needs to establish an obligatory Career Exploration Week.
+                    This week, the students would be interviewed by the professionals working in various industries
+                    regarding their work, education options, and life experiences. This would comprise of university
+                    programs, trades, entrepreneur, tech, health, and creative. The students would be taken through
+                    various sessions hence they are exposed to alternatives which they would not have thought of
+                    earlier. It is not about having them to be pressured into making decisions at hand but rather
+                    providing them with a wider perspective.</p>
+            </div>
+
+            <div class="text-block">
+                <p>A Career Exploration Week would enhance the quality of choices that the students undergo concerning
+                    their futures. Rather than selecting what they know or because it was forced upon them, students
+                    would choose what they are informed about and exposed to. The direct conversations with
+                    professionals would help to understand what various careers actually are, what troubles them, and
+                    what skills they require. This would enable students to be more thinkers on what best fits them and
+                    make better decisions in the long term.</p>
+            </div>
+
+            <div class="text-block">
+                <p>I am asking our school administration to consider a required Career Exploration Week at the beginning
+                    of the next school year. A single week of guided exposure would be significant when it comes to
+                    being more confident and considerate of future planning among students.</p>
+            </div>
+
+            <div class="visual-break" style="margin-top: 40px;">
+                <div class="line"></div>
+                <div class="icon">🌱</div>
+                <div class="line"></div>
+            </div>
+
+            <div class="text-block"
+                style="background-color: var(--light-bg); padding: 30px; border-radius: var(--radius-md); border-left: 4px solid var(--text-muted);">
+                <p style="margin: 0; font-style: italic;">In the book the boy who harnessed the wind, change begins when
+                    William decided to investigate rather than to be limited. Knowledge comes when he is curious and
+                    action comes when he acts. The same cannot be said about my school, students in my school might not
+                    encounter as many challenges, but we have to make choices that affect the remaining parts of our
+                    lives. Similar to the case with William, development begins with an exposure and the boldness to do
+                    something new.</p>
+            </div>
+        </div>
+
+        <!-- Data Graphics -->
+        <section class="evidence-section" id="evidence" style="margin-top: 80px;">
+            <h2 style="text-align: center; border: none; margin-bottom: 40px;">Student Survey Evidence (n=10)</h2>
+
+            <!-- Confidence Chart -->
+            <div class="media-placeholder" style="margin-bottom: 60px;">
+                <svg viewBox="0 0 600 400" width="100%" height="auto"
+                    style="background: white; border-radius: 8px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); margin-bottom: 20px;">
+                    <title>Student Career Confidence (Grades 10–12 Survey)</title>
+                    <!-- Background Grid -->
+                    <line x1="50" y1="350" x2="550" y2="350" stroke="#e2e8f0" stroke-width="2" />
+                    <line x1="50" y1="290" x2="550" y2="290" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4" />
+                    <line x1="50" y1="230" x2="550" y2="230" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4" />
+                    <line x1="50" y1="170" x2="550" y2="170" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4" />
+                    <line x1="50" y1="110" x2="550" y2="110" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4" />
+                    <line x1="50" y1="50" x2="550" y2="50" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4" />
+
+                    <!-- Y-Axis Labels -->
+                    <text x="40" y="355" font-family="system-ui" font-size="12" fill="#64748b"
+                        text-anchor="end">0</text>
+                    <text x="40" y="295" font-family="system-ui" font-size="12" fill="#64748b"
+                        text-anchor="end">2</text>
+                    <text x="40" y="235" font-family="system-ui" font-size="12" fill="#64748b"
+                        text-anchor="end">4</text>
+                    <text x="40" y="175" font-family="system-ui" font-size="12" fill="#64748b"
+                        text-anchor="end">6</text>
+                    <text x="40" y="115" font-family="system-ui" font-size="12" fill="#64748b"
+                        text-anchor="end">8</text>
+                    <text x="40" y="55" font-family="system-ui" font-size="12" fill="#64748b"
+                        text-anchor="end">10</text>
+
+                    <text x="-200" y="15" font-family="system-ui" font-size="14" fill="#334155" transform="rotate(-90)"
+                        text-anchor="middle">Number of Students (n=10)</text>
+
+                    <text x="300" y="30" font-family="Georgia, serif" font-size="16" font-weight="bold" fill="#1e293b"
+                        text-anchor="middle">Are you confident in your career choice?</text>
+
+                    <rect x="120" y="200" width="80" height="150" fill="#3b82f6" rx="4" ry="4" />
+                    <text x="160" y="185" font-family="system-ui" font-size="18" font-weight="bold" fill="#1e293b"
+                        text-anchor="middle">5</text>
+                    <text x="160" y="375" font-family="system-ui" font-size="14" font-weight="600" fill="#334155"
+                        text-anchor="middle">Yes</text>
+
+                    <rect x="260" y="290" width="80" height="60" fill="#93c5fd" rx="4" ry="4" />
+                    <text x="300" y="275" font-family="system-ui" font-size="18" font-weight="bold" fill="#1e293b"
+                        text-anchor="middle">2</text>
+                    <text x="300" y="375" font-family="system-ui" font-size="14" font-weight="600" fill="#334155"
+                        text-anchor="middle">Somewhat</text>
+
+                    <rect x="400" y="260" width="80" height="90" fill="#bfdbfe" rx="4" ry="4" />
+                    <text x="440" y="245" font-family="system-ui" font-size="18" font-weight="bold" fill="#1e293b"
+                        text-anchor="middle">3</text>
+                    <text x="440" y="375" font-family="system-ui" font-size="14" font-weight="600" fill="#334155"
+                        text-anchor="middle">No</text>
+                </svg>
+                <p class="caption">Figure 1: Student Career Confidence Breakdown</p>
+            </div>
+
+            <!-- Exploration Chart -->
+            <div class="media-placeholder" style="margin-bottom: 60px;">
+                <svg viewBox="0 0 600 400" width="100%" height="auto"
+                    style="background: white; border-radius: 8px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); margin-bottom: 20px;">
+                    <title>Explored Career Outside Family Influence</title>
+                    <!-- Background Grid -->
+                    <line x1="50" y1="350" x2="550" y2="350" stroke="#e2e8f0" stroke-width="2" />
+                    <line x1="50" y1="290" x2="550" y2="290" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4" />
+                    <line x1="50" y1="230" x2="550" y2="230" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4" />
+                    <line x1="50" y1="170" x2="550" y2="170" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4" />
+                    <line x1="50" y1="110" x2="550" y2="110" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4" />
+                    <line x1="50" y1="50" x2="550" y2="50" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4" />
+
+                    <!-- Y-Axis Labels -->
+                    <text x="40" y="355" font-family="system-ui" font-size="12" fill="#64748b"
+                        text-anchor="end">0</text>
+                    <text x="40" y="295" font-family="system-ui" font-size="12" fill="#64748b"
+                        text-anchor="end">2</text>
+                    <text x="40" y="235" font-family="system-ui" font-size="12" fill="#64748b"
+                        text-anchor="end">4</text>
+                    <text x="40" y="175" font-family="system-ui" font-size="12" fill="#64748b"
+                        text-anchor="end">6</text>
+                    <text x="40" y="115" font-family="system-ui" font-size="12" fill="#64748b"
+                        text-anchor="end">8</text>
+                    <text x="40" y="55" font-family="system-ui" font-size="12" fill="#64748b"
+                        text-anchor="end">10</text>
+
+                    <text x="-200" y="15" font-family="system-ui" font-size="14" fill="#334155" transform="rotate(-90)"
+                        text-anchor="middle">Number of Students (n=10)</text>
+
+                    <text x="300" y="30" font-family="Georgia, serif" font-size="14" font-weight="bold" fill="#1e293b"
+                        text-anchor="middle">Have you explored careers outside of your family's influence?</text>
+
+                    <rect x="180" y="260" width="100" height="90" fill="#10b981" rx="4" ry="4" />
+                    <text x="230" y="245" font-family="system-ui" font-size="18" font-weight="bold" fill="#1e293b"
+                        text-anchor="middle">3</text>
+                    <text x="230" y="375" font-family="system-ui" font-size="14" font-weight="600" fill="#334155"
+                        text-anchor="middle">Yes</text>
+
+                    <rect x="340" y="140" width="100" height="210" fill="#a7f3d0" rx="4" ry="4" />
+                    <text x="390" y="125" font-family="system-ui" font-size="18" font-weight="bold" fill="#1e293b"
+                        text-anchor="middle">7</text>
+                    <text x="390" y="375" font-family="system-ui" font-size="14" font-weight="600" fill="#334155"
+                        text-anchor="middle">No</text>
+                </svg>
+                <p class="caption">Figure 2: Rate of External Career Exploration</p>
+            </div>
+        </section>
+
+        <!-- Summary Box -->
+        <section class="proposal-box" id="summary">
+            <h3>Proposed Change</h3>
+            <ul>
+                <li>Mandatory Career Exploration Week</li>
+                <li>Guest speakers from diverse industries</li>
+                <li>Multiple sessions for student exposure</li>
+                <li>Goal: wider perspective before long-term decisions</li>
+            </ul>
+        </section>
+
+        <!-- Administration Request -->
+        <section class="request-section" id="request">
+            <h2>Request to School Administration</h2>
+
+            <div class="request-box">
+                <p>I am writing to propose a mandatory Career Exploration Week next school year to the administration.
+                    This may be during the second semester when grades 10-12 have begun to give serious consideration to
+                    post secondary plans. A certain number of sessions could be made to each grade level, which would
+                    ensure that all of them receive equal exposure to various industries.</p>
+
+                <p>I also believe it would be awesome to have the guidance counselors collaborate with the
+                    administration to invite professionals representing all categories of professions including
+                    university programs, trades, entrepreneurship, healthcare, technology, creative industries, etc. It
+                    is not about pushing the students into the quick decision, but about providing them with the
+                    well-grounded information before the decision turns to be final.</p>
+
+                <p>Only one organized week of exposure had the potential to increase the confidence of students and
+                    enhance long term decision making, as well as reduce future uncertainty. This opportunity will
+                    demonstrate a commitment to informed choice rather than hasty commitment in our school.</p>
+            </div>
+        </section>
+
+
+
+    </div>
+
+    <!-- Back to Top Button -->
+    <a href="#top" class="back-to-top">Back to top</a>
+
+    <!-- Page Interactions -->
+    <script>
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+
+                const targetElement = document.querySelector(targetId);
+                if (!targetElement) return;
+
+                const targetPosition = targetElement.getBoundingClientRect().top + window.pageYOffset - 80;
+                const startPosition = window.pageYOffset;
+                const distance = targetPosition - startPosition;
+                const duration = 1200;
+                let start = null;
+
+                const ease = function (t, b, c, d) {
+                    t /= d / 2;
+                    if (t < 1) return c / 2 * t * t * t * t + b;
+                    t -= 2;
+                    return -c / 2 * (t * t * t * t - 2) + b;
+                };
+
+                window.requestAnimationFrame(function step(timestamp) {
+                    if (!start) start = timestamp;
+                    const time = timestamp - start;
+                    const percent = Math.min(time / duration, 1);
+
+                    window.scrollTo(0, ease(time, startPosition, distance, duration));
+
+                    if (time < duration) {
+                        window.requestAnimationFrame(step);
+                    } else {
+                        window.scrollTo(0, targetPosition);
+
+                        targetElement.classList.remove('highlight-pulse');
+                        void targetElement.offsetWidth;
+                        targetElement.classList.add('highlight-pulse');
+
+                        setTimeout(() => {
+                            targetElement.classList.remove('highlight-pulse');
+                        }, 2100);
+                    }
+                });
+            });
+        });
+
+        if ('scrollRestoration' in history) {
+            history.scrollRestoration = 'manual';
+        }
+        window.scrollTo(0, 0);
+    </script>
+</body>
+
+</html>
